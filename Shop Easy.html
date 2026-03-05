@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy - Online Retail Store</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 160px);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Home Page Styles */
+        .hero {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .featured-products {
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            color: #e74c3c;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Product Listing Page Styles */
+        .search-container {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .search-result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-result-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .search-result-item img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+        }
+
+        /* Product Order Page Styles */
+        .product-detail {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .product-image-large {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .product-image-large img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .product-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .order-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Form Pages Styles */
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .form-footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Customer Dashboard Styles */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .welcome-message {
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom-color: #3498db;
+            color: #3498db;
+            font-weight: 500;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .order-history-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .order-history-table th,
+        .order-history-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-history-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .order-history-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .order-status {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-delivered {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #3498db;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #3498db;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">ShopEasy</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="products">Products</a></li>
+                    <li><a href="#" class="nav-link" data-page="order">Order</a></li>
+                    <li><a href="#" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" id="login-btn">Login</button>
+                <button class="btn btn-primary" id="register-btn">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Welcome to ShopEasy</h1>
+                <p>Your one-stop destination for quality products at affordable prices. Shop with confidence and enjoy fast delivery to your doorstep.</p>
+                <button class="btn btn-primary" id="shop-now-btn">Shop Now</button>
+            </div>
+
+            <div class="featured-products">
+                <h2 class="section-title">Featured Products</h2>
+                <div class="products-grid">
+                    <!-- Featured products will be dynamically loaded -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Listing Page -->
+        <section id="products" class="page">
+            <h2 class="section-title">Our Products</h2>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search for products...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            
+            <div class="filter-container">
+                <select class="filter-select" id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="home">Home & Kitchen</option>
+                    <option value="books">Books</option>
+                </select>
+                
+                <select class="filter-select" id="price-filter">
+                    <option value="">All Prices</option>
+                    <option value="0-50">$0 - $50</option>
+                    <option value="50-100">$50 - $100</option>
+                    <option value="100-200">$100 - $200</option>
+                    <option value="200+">$200+</option>
+                </select>
+                
+                <select class="filter-select" id="sort-by">
+                    <option value="name">Sort by Name</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be dynamically loaded -->
+            </div>
+        </section>
+
+        <!-- Product Order Page -->
+        <section id="order" class="page">
+            <h2 class="section-title">Place Your Order</h2>
+            
+            <div class="product-detail">
+                <div class="product-image-large">
+                    <img id="order-product-image" src="" alt="Product Image">
+                </div>
+                <div class="product-details">
+                    <h2 id="order-product-name">Product Name</h2>
+                    <p id="order-product-description">Product description will appear here.</p>
+                    <p class="product-price" id="order-product-price">$0.00</p>
+                    <p id="order-product-stock">In Stock: 0</p>
+                </div>
+            </div>
+            
+            <div class="order-form">
+                <h3>Order Details</h3>
+                <form id="order-form">
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" class="form-control" min="1" value="1">
+                        <div class="error-message" id="quantity-error">Please enter a valid quantity</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-name">Full Name</label>
+                        <input type="text" id="customer-name" class="form-control">
+                        <div class="error-message" id="name-error">Please enter your full name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-email">Email Address</label>
+                        <input type="email" id="customer-email" class="form-control">
+                        <div class="error-message" id="email-error">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-phone">Phone Number</label>
+                        <input type="tel" id="customer-phone" class="form-control">
+                        <div class="error-message" id="phone-error">Please enter a valid phone number</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="shipping-address">Shipping Address</label>
+                        <textarea id="shipping-address" class="form-control" rows="3"></textarea>
+                        <div class="error-message" id="address-error">Please enter your shipping address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment-method">Payment Method</label>
+                        <select id="payment-method" class="form-control">
+                            <option value="">Select Payment Method</option>
+                            <option value="credit-card">Credit Card</option>
+                            <option value="debit-card">Debit Card</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="cash-on-delivery">Cash on Delivery</option>
+                        </select>
+                        <div class="error-message" id="payment-error">Please select a payment method</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Customer Registration Page -->
+        <section id="register" class="page">
+            <div class="form-container">
+                <h2 class="form-title">Create an Account</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" class="form-control">
+                        <div class="error-message" id="reg-name-error">Please enter your full name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" class="form-control">
+                        <div class="error-message" id="reg-email-error">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" class="form-control">
+                        <div class="error-message" id="reg-password-error">Password must be at least 6 characters</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-confirm-password">Confirm Password</label>
+                        <input type="password" id="reg-confirm-password" class="form-control">
+                        <div class="error-message" id="reg-confirm-password-error">Passwords do not match</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+                    </div>
+                </form>
+                
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="go-to-login">Login here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Login Page -->
+        <section id="login" class="page">
+            <div class="form-container">
+                <h2 class="form-title">Login to Your Account</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" class="form-control">
+                        <div class="error-message" id="login-email-error">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control">
+                        <div class="error-message" id="login-password-error">Please enter your password</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                    </div>
+                </form>
+                
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="go-to-register">Register here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Dashboard -->
+        <section id="dashboard" class="page">
+            <div class="dashboard-header">
+                <h2 class="welcome-message">Welcome, <span id="user-name">Customer</span>!</h2>
+                <button class="btn btn-secondary" id="logout-btn">Logout</button>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <div class="tab active" data-tab="profile">Profile</div>
+                <div class="tab" data-tab="orders">Order History</div>
+            </div>
+            
+            <div class="tab-content active" id="profile-tab">
+                <div class="form-container">
+                    <h3 class="form-title">Your Profile</h3>
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label for="profile-name">Full Name</label>
+                            <input type="text" id="profile-name" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-email">Email Address</label>
+                            <input type="email" id="profile-email" class="form-control" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-phone">Phone Number</label>
+                            <input type="tel" id="profile-phone" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-address">Address</label>
+                            <textarea id="profile-address" class="form-control" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="orders-tab">
+                <h3>Your Order History</h3>
+                <table class="order-history-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-history-body">
+                        <!-- Order history will be dynamically loaded -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>ShopEasy</h3>
+                <p>Your trusted online shopping destination for quality products and excellent service.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="products">Products</a></li>
+                    <li><a href="#" class="nav-link" data-page="order">Order</a></li>
+                    <li><a href="#" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>Email: support@shopeasy.com</li>
+                    <li>Phone: +1 (555) 123-4567</li>
+                    <li>Address: 123 Commerce St, City, State 12345</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 ShopEasy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Headphones",
+                description: "High-quality wireless headphones with noise cancellation.",
+                price: 99.99,
+                category: "electronics",
+                image: "https://via.placeholder.com/300x200?text=Wireless+Headphones",
+                stock: 15
+            },
+            {
+                id: 2,
+                name: "Smartphone",
+                description: "Latest smartphone with advanced camera and long battery life.",
+                price: 699.99,
+                category: "electronics",
+                image: "https://via.placeholder.com/300x200?text=Smartphone",
+                stock: 8
+            },
+            {
+                id: 3,
+                name: "Cotton T-Shirt",
+                description: "Comfortable cotton t-shirt available in multiple colors.",
+                price: 19.99,
+                category: "clothing",
+                image: "https://via.placeholder.com/300x200?text=Cotton+T-Shirt",
+                stock: 25
+            },
+            {
+                id: 4,
+                name: "Kitchen Blender",
+                description: "Powerful blender for smoothies, soups, and more.",
+                price: 49.99,
+                category: "home",
+                image: "https://via.placeholder.com/300x200?text=Kitchen+Blender",
+                stock: 12
+            },
+            {
+                id: 5,
+                name: "Programming Book",
+                description: "Comprehensive guide to modern web development.",
+                price: 39.99,
+                category: "books",
+                image: "https://via.placeholder.com/300x200?text=Programming+Book",
+                stock: 20
+            },
+            {
+                id: 6,
+                name: "Running Shoes",
+                description: "Lightweight running shoes with cushioned soles.",
+                price: 79.99,
+                category: "clothing",
+                image: "https://via.placeholder.com/300x200?text=Running+Shoes",
+                stock: 10
+            }
+        ];
+
+        // Sample order history data
+        const orderHistory = [
+            {
+                id: "ORD-001",
+                date: "2023-10-15",
+                product: "Wireless Headphones",
+                quantity: 1,
+                total: 99.99,
+                status: "delivered"
+            },
+            {
+                id: "ORD-002",
+                date: "2023-10-10",
+                product: "Cotton T-Shirt",
+                quantity: 2,
+                total: 39.98,
+                status: "delivered"
+            },
+            {
+                id: "ORD-003",
+                date: "2023-10-05",
+                product: "Kitchen Blender",
+                quantity: 1,
+                total: 49.99,
+                status: "pending"
+            }
+        ];
+
+        // Current user state
+        let currentUser = null;
+        let selectedProduct = null;
+
+        // DOM Elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const shopNowBtn = document.getElementById('shop-now-btn');
+        const goToLogin = document.getElementById('go-to-login');
+        const goToRegister = document.getElementById('go-to-register');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+        const productsGrid = document.getElementById('products-grid');
+        const featuredProductsGrid = document.querySelector('#home .products-grid');
+        const orderForm = document.getElementById('order-form');
+        const registerForm = document.getElementById('register-form');
+        const loginForm = document.getElementById('login-form');
+        const profileForm = document.getElementById('profile-form');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const orderHistoryBody = document.getElementById('order-history-body');
+        const categoryFilter = document.getElementById('category-filter');
+        const priceFilter = document.getElementById('price-filter');
+        const sortBy = document.getElementById('sort-by');
+
+        // Initialize the application
+        function init() {
+            // Load products on home and products pages
+            loadFeaturedProducts();
+            loadAllProducts();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Check if user is logged in
+            checkLoginStatus();
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+
+            // Auth buttons
+            loginBtn.addEventListener('click', () => showPage('login'));
+            registerBtn.addEventListener('click', () => showPage('register'));
+            logoutBtn.addEventListener('click', logout);
+            shopNowBtn.addEventListener('click', () => showPage('products'));
+            
+            // Form navigation
+            goToLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('login');
+            });
+            
+            goToRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('register');
+            });
+            
+            // Form submissions
+            orderForm.addEventListener('submit', placeOrder);
+            registerForm.addEventListener('submit', registerUser);
+            loginForm.addEventListener('submit', loginUser);
+            profileForm.addEventListener('submit', updateProfile);
+            
+            // Search functionality
+            searchInput.addEventListener('input', handleSearch);
+            
+            // Dashboard tabs
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Product filters
+            categoryFilter.addEventListener('change', filterProducts);
+            priceFilter.addEventListener('change', filterProducts);
+            sortBy.addEventListener('change', filterProducts);
+        }
+
+        // Show a specific page
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the requested page
+            document.getElementById(pageId).classList.add('active');
+            
+            // If showing dashboard and user is not logged in, redirect to login
+            if (pageId === 'dashboard' && !currentUser) {
+                showPage('login');
+                return;
+            }
+            
+            // If showing login/register and user is logged in, redirect to dashboard
+            if ((pageId === 'login' || pageId === 'register') && currentUser) {
+                showPage('dashboard');
+                return;
+            }
+            
+            // Load specific page data
+            if (pageId === 'dashboard' && currentUser) {
+                loadDashboardData();
+            }
+        }
+
+        // Load featured products on home page
+        function loadFeaturedProducts() {
+            featuredProductsGrid.innerHTML = '';
+            
+            // Show first 3 products as featured
+            const featured = products.slice(0, 3);
+            
+            featured.forEach(product => {
+                const productCard = createProductCard(product);
+                featuredProductsGrid.appendChild(productCard);
+            });
+        }
+
+        // Load all products on products page
+        function loadAllProducts() {
+            productsGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Create a product card element
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.setAttribute('data-id', product.id);
+            
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <p class="product-price">$${product.price.toFixed(2)}</p>
+                    <button class="btn btn-primary view-product-btn">View Details</button>
+                </div>
+            `;
+            
+            // Add event listener to view product button
+            const viewBtn = card.querySelector('.view-product-btn');
+            viewBtn.addEventListener('click', () => {
+                selectedProduct = product;
+                showProductOrderPage(product);
+            });
+            
+            return card;
+        }
+
+        // Show product order page with selected product
+        function showProductOrderPage(product) {
+            document.getElementById('order-product-image').src = product.image;
+            document.getElementById('order-product-name').textContent = product.name;
+            document.getElementById('order-product-description').textContent = product.description;
+            document.getElementById('order-product-price').textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById('order-product-stock').textContent = `In Stock: ${product.stock}`;
+            
+            // Reset form
+            orderForm.reset();
+            
+            // Show the order page
+            showPage('order');
+        }
+
+        // Handle search functionality
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            
+            if (query.length === 0) {
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            // Filter products based on search query
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(query) || 
+                product.description.toLowerCase().includes(query)
+            );
+            
+            // Display search results
+            displaySearchResults(filteredProducts);
+        }
+
+        // Display search results
+        function displaySearchResults(results) {
+            searchResults.innerHTML = '';
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item">No products found</div>';
+            } else {
+                results.forEach(product => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}">
+                        <div>
+                            <div>${product.name}</div>
+                            <div>$${product.price.toFixed(2)}</div>
+                        </div>
+                    `;
+                    
+                    resultItem.addEventListener('click', () => {
+                        selectedProduct = product;
+                        showProductOrderPage(product);
+                        searchInput.value = '';
+                        searchResults.style.display = 'none';
+                    });
+                    
+                    searchResults.appendChild(resultItem);
+                });
+            }
+            
+            searchResults.style.display = 'block';
+        }
+
+        // Filter products based on selected filters
+        function filterProducts() {
+            const category = categoryFilter.value;
+            const priceRange = priceFilter.value;
+            const sortOption = sortBy.value;
+            
+            let filteredProducts = [...products];
+            
+            // Filter by category
+            if (category) {
+                filteredProducts = filteredProducts.filter(product => product.category === category);
+            }
+            
+            // Filter by price
+            if (priceRange) {
+                if (priceRange === '0-50') {
+                    filteredProducts = filteredProducts.filter(product => product.price <= 50);
+                } else if (priceRange === '50-100') {
+                    filteredProducts = filteredProducts.filter(product => product.price > 50 && product.price <= 100);
+                } else if (priceRange === '100-200') {
+                    filteredProducts = filteredProducts.filter(product => product.price > 100 && product.price <= 200);
+                } else if (priceRange === '200+') {
+                    filteredProducts = filteredProducts.filter(product => product.price > 200);
+                }
+            }
+            
+            // Sort products
+            if (sortOption === 'name') {
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (sortOption === 'price-low') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortOption === 'price-high') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            }
+            
+            // Display filtered products
+            productsGrid.innerHTML = '';
+            filteredProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Switch between dashboard tabs
+        function switchTab(tabId) {
+            // Update active tab
+            tabs.forEach(tab => {
+                if (tab.getAttribute('data-tab') === tabId) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            // Update active tab content
+            tabContents.forEach(content => {
+                if (content.id === `${tabId}-tab`) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+
+        // Load dashboard data
+        function loadDashboardData() {
+            // Update user name
+            document.getElementById('user-name').textContent = currentUser.name;
+            
+            // Load profile data
+            document.getElementById('profile-name').value = currentUser.name;
+            document.getElementById('profile-email').value = currentUser.email;
+            document.getElementById('profile-phone').value = currentUser.phone || '';
+            document.getElementById('profile-address').value = currentUser.address || '';
+            
+            // Load order history
+            loadOrderHistory();
+        }
+
+        // Load order history
+        function loadOrderHistory() {
+            orderHistoryBody.innerHTML = '';
+            
+            orderHistory.forEach(order => {
+                const row = document.createElement('tr');
+                
+                let statusClass = '';
+                if (order.status === 'delivered') {
+                    statusClass = 'status-delivered';
+                } else if (order.status === 'pending') {
+                    statusClass = 'status-pending';
+                } else if (order.status === 'cancelled') {
+                    statusClass = 'status-cancelled';
+                }
+                
+                row.innerHTML = `
+                    <td>${order.id}</td>
+                    <td>${order.date}</td>
+                    <td>${order.product}</td>
+                    <td>${order.quantity}</td>
+                    <td>$${order.total.toFixed(2)}</td>
+                    <td><span class="order-status ${statusClass}">${order.status}</span></td>
+                `;
+                
+                orderHistoryBody.appendChild(row);
+            });
+        }
+
+        // Validate email format
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Validate phone number (basic validation)
+        function isValidPhone(phone) {
+            const phoneRegex = /^\d{10,15}$/;
+            return phoneRegex.test(phone.replace(/\D/g, ''));
+        }
+
+        // Show error message
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        // Hide error message
+        function hideError(elementId) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.style.display = 'none';
+        }
+
+        // Place order form submission
+        function placeOrder(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const name = document.getElementById('customer-name').value.trim();
+            const email = document.getElementById('customer-email').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('shipping-address').value.trim();
+            const paymentMethod = document.getElementById('payment-method').value;
+            
+            // Validation flags
+            let isValid = true;
+            
+            // Validate quantity
+            if (!quantity || quantity < 1 || quantity > selectedProduct.stock) {
+                showError('quantity-error', 'Please enter a valid quantity');
+                isValid = false;
+            } else {
+                hideError('quantity-error');
+            }
+            
+            // Validate name
+            if (name.length < 2) {
+                showError('name-error', 'Please enter your full name');
+                isValid = false;
+            } else {
+                hideError('name-error');
+            }
+            
+            // Validate email
+            if (!isValidEmail(email)) {
+                showError('email-error', 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                hideError('email-error');
+            }
+            
+            // Validate phone
+            if (!isValidPhone(phone)) {
+                showError('phone-error', 'Please enter a valid phone number');
+                isValid = false;
+            } else {
+                hideError('phone-error');
+            }
+            
+            // Validate address
+            if (address.length < 10) {
+                showError('address-error', 'Please enter a complete shipping address');
+                isValid = false;
+            } else {
+                hideError('address-error');
+            }
+            
+            // Validate payment method
+            if (!paymentMethod) {
+                showError('payment-error', 'Please select a payment method');
+                isValid = false;
+            } else {
+                hideError('payment-error');
+            }
+            
+            // If all validations pass
+            if (isValid) {
+                alert(`Order placed successfully!\n\nProduct: ${selectedProduct.name}\nQuantity: ${quantity}\nTotal: $${(selectedProduct.price * quantity).toFixed(2)}`);
+                
+                // Reset form
+                orderForm.reset();
+                
+                // Redirect to home page
+                showPage('home');
+            }
+        }
+
+        // Register user form submission
+        function registerUser(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            
+            // Validation flags
+            let isValid = true;
+            
+            // Validate name
+            if (name.length < 2) {
+                showError('reg-name-error', 'Please enter your full name');
+                isValid = false;
+            } else {
+                hideError('reg-name-error');
+            }
+            
+            // Validate email
+            if (!isValidEmail(email)) {
+                showError('reg-email-error', 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                hideError('reg-email-error');
+            }
+            
+            // Validate password
+            if (password.length < 6) {
+                showError('reg-password-error', 'Password must be at least 6 characters');
+                isValid = false;
+            } else {
+                hideError('reg-password-error');
+            }
+            
+            // Validate confirm password
+            if (password !== confirmPassword) {
+                showError('reg-confirm-password-error', 'Passwords do not match');
+                isValid = false;
+            } else {
+                hideError('reg-confirm-password-error');
+            }
+            
+            // If all validations pass
+            if (isValid) {
+                // Create user object
+                currentUser = {
+                    name,
+                    email,
+                    password, // In a real app, this would be hashed
+                    registeredAt: new Date().toISOString()
+                };
+                
+                // Save to localStorage (simulating backend)
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                alert('Registration successful! You are now logged in.');
+                
+                // Redirect to dashboard
+                showPage('dashboard');
+            }
+        }
+
+        // Login user form submission
+        function loginUser(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            // Validation flags
+            let isValid = true;
+            
+            // Validate email
+            if (!isValidEmail(email)) {
+                showError('login-email-error', 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                hideError('login-email-error');
+            }
+            
+            // Validate password
+            if (password.length === 0) {
+                showError('login-password-error', 'Please enter your password');
+                isValid = false;
+            } else {
+                hideError('login-password-error');
+            }
+            
+            // If all validations pass
+            if (isValid) {
+                // In a real app, this would be an API call to verify credentials
+                // For demo purposes, we'll check if user exists in localStorage
+                const storedUser = localStorage.getItem('currentUser');
+                
+                if (storedUser) {
+                    const user = JSON.parse(storedUser);
+                    
+                    if (user.email === email && user.password === password) {
+                        currentUser = user;
+                        alert('Login successful!');
+                        showPage('dashboard');
+                        return;
+                    }
+                }
+                
+                // If we get here, credentials are invalid
+                alert('Invalid email or password. Please try again.');
+            }
+        }
+
+        // Update user profile
+        function updateProfile(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('profile-name').value.trim();
+            const phone = document.getElementById('profile-phone').value.trim();
+            const address = document.getElementById('profile-address').value.trim();
+            
+            // Update user object
+            currentUser.name = name;
+            currentUser.phone = phone;
+            currentUser.address = address;
+            
+            // Save to localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            alert('Profile updated successfully!');
+        }
+
+        // Logout user
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            alert('You have been logged out.');
+            showPage('home');
+        }
+
+        // Check if user is logged in
+        function checkLoginStatus() {
+            const storedUser = localStorage.getItem('currentUser');
+            
+            if (storedUser) {
+                currentUser = JSON.parse(storedUser);
+            }
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
